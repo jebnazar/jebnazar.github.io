@@ -4,15 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#11162e">
-  <meta name="description" content="Download JebNazar for Android. Private expense tracking, monthly budgets, and group splits in one signed APK.">
+  <meta name="theme-color" content="#0d1124">
+  <meta name="description" content="Download JebNazar for Android. Track everyday expenses, monthly budgets, and group splits privately on your device.">
   <meta property="og:title" content="JebNazar — Know where your money goes">
   <meta property="og:description" content="Private expense tracking, budgets, and group splits. One-tap signed Android APK.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jebnazar.github.io/">
   <meta property="og:image" content="https://jebnazar.github.io/jebnazar-launch.jpg">
   <link rel="canonical" href="https://jebnazar.github.io/">
-  <title>JebNazar — Android Download</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>JebNazar — Know where your money goes</title>
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -20,144 +23,212 @@
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <header class="site-header" id="site-header">
-    <div class="container">
+    <div class="container header-inner">
       <a class="brand" href="#top" aria-label="JebNazar home">
         <span class="brand-mark" aria-hidden="true">JN</span>
         <span>JebNazar</span>
       </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#watch">Tour</a>
+      <nav class="nav-links" aria-label="Primary">
         <a href="#features">Features</a>
         <a href="#install">Install</a>
         <a href="#faq">FAQ</a>
-        <a class="header-download" data-download href="https://github.com/jebnazar/jebnazar.github.io/releases/latest/download/JebNazar.apk" rel="noopener noreferrer">Download APK</a>
       </nav>
+      <a class="header-cta" data-download href="https://github.com/jebnazar/jebnazar.github.io/releases/latest/download/JebNazar.apk" rel="noopener noreferrer">
+        <span>Download APK</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
+      </a>
     </div>
   </header>
 
   <main id="main">
+    <!-- HERO with prominent 9:16 video showcase right above the fold -->
     <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-ambient" aria-hidden="true">
+        <div class="orb orb-plum"></div>
+        <div class="orb orb-gold"></div>
+        <div class="hero-rings"></div>
+        <div class="hero-grain"></div>
+      </div>
+
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Android 8.0+ · Free &amp; private</p>
-          <h1 id="hero-title">Know where your money <em>goes.</em></h1>
-          <p class="hero-lead">Everyday expenses, monthly budgets, and group splits — kept privately on your phone.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" data-download href="https://github.com/jebnazar/jebnazar.github.io/releases/latest/download/JebNazar.apk" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+          <div class="status-pill hero-enter">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-badge">Android 8.0+ · Signed direct APK</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-enter" style="--d:70ms">
+            Know where your money <em>goes.</em>
+          </h1>
+
+          <p class="hero-lead hero-enter" style="--d:140ms">
+            Track daily expenses, monthly budgets, and group splits in one calm, encrypted Android app. No account required.
+          </p>
+
+          <div class="hero-actions hero-enter" style="--d:210ms">
+            <a class="btn btn-gold" data-download href="https://github.com/jebnazar/jebnazar.github.io/releases/latest/download/JebNazar.apk" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
               <span>Download for Android</span>
             </a>
-            <a class="text-link" href="#watch">Watch 30s tour ↓</a>
+            <button class="btn btn-ghost" id="hero-play" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5v11l9-5.5-9-5.5Z"/></svg>
+              <span>Watch 30s tour</span>
+            </button>
           </div>
-          <p class="release-line">
+
+          <div class="hero-meta hero-enter" style="--d:280ms">
             <span id="release-status" role="status" aria-live="polite">Latest signed APK · ~31 MB</span>
-            · <a data-checksum href="https://github.com/jebnazar/jebnazar.github.io/releases/latest/download/JebNazar.apk.sha256" rel="noopener noreferrer">SHA-256</a>
-          </p>
-          <p class="webview-hint" id="webview-hint" hidden>
-            Opened inside an app browser? If download pauses, tap <strong>⋮</strong> and choose <strong>Open in Chrome</strong>.
-          </p>
-        </div>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <a data-checksum href="https://github.com/jebnazar/jebnazar.github.io/releases/latest/download/JebNazar.apk.sha256" rel="noopener noreferrer">SHA-256</a>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <a href="https://github.com/jebnazar/jebnazar.github.io/releases/latest" rel="noopener noreferrer">Release notes</a>
+          </div>
 
-        <div class="hero-art" data-parallax="0.1" aria-label="Preview of the JebNazar dashboard with fictional data">
-          <div class="art-glow" aria-hidden="true"></div>
-          <div class="phone" aria-hidden="true">
-            <div class="phone-notch"></div>
-            <div class="phone-head"><b>JebNazar</b><span>9:41</span></div>
-            <div class="app-budget">
-              <small>Monthly budget left</small>
-              <strong>₹2,680</strong>
-              <div class="app-meter"><i></i></div>
-              <div class="meter-label">73% of ₹10,000 used</div>
-            </div>
-            <div class="app-button">+ Add expense</div>
-            <div class="app-bars">
-              <i style="height:40%"></i><i style="height:68%"></i><i style="height:48%"></i>
-              <i style="height:92%"></i><i style="height:58%"></i><i style="height:78%"></i><i style="height:64%"></i>
-            </div>
-            <div class="app-row"><span>Corner Cafe · Cash</span><strong>−₹320</strong></div>
+          <p class="webview-hint" id="webview-hint" hidden>
+            Opened inside WhatsApp or Instagram? Tap <strong>⋮ → Open in Chrome</strong> if the APK download pauses.
+          </p>
+
+          <div class="hero-facts hero-enter" style="--d:340ms" aria-label="App highlights">
+            <div><strong>Local</strong><span>Encrypted ledger</span></div>
+            <div><strong>Zero</strong><span>Account sign-up</span></div>
+            <div><strong>Free</strong><span>Direct signed APK</span></div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="video-section" id="watch" aria-labelledby="video-title">
-      <div class="container video-grid">
-        <div class="video-copy" data-reveal>
-          <p class="section-label">30-second tour</p>
-          <h2 id="video-title">See it in action.</h2>
-          <p>Expenses, budgets, analytics, and group splits in one quick look.</p>
-          <div class="video-actions">
-            <a class="button button-primary" data-download href="https://github.com/jebnazar/jebnazar.github.io/releases/latest/download/JebNazar.apk" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
-              <span>Download APK</span>
-            </a>
-            <button class="secondary-button" id="video-fullscreen" type="button">
+        <div class="hero-showcase hero-enter" style="--d:160ms" id="watch">
+          <div class="device-frame" id="device-frame">
+            <div class="device-screen">
+              <video id="launch-video" controls playsinline preload="metadata" width="1080" height="1920" poster="jebnazar-launch.jpg" aria-label="JebNazar 30-second product tour video">
+                <source src="jebnazar-launch.mp4" type="video/mp4">
+                Your browser does not support video. <a href="jebnazar-launch.mp4">Download the tour</a>.
+              </video>
+            </div>
+          </div>
+          <div class="showcase-bar">
+            <span class="showcase-caption">30s product tour · 9:16</span>
+            <button class="showcase-fs" id="video-fullscreen" type="button" aria-label="Watch video fullscreen">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
               <span>Fullscreen</span>
             </button>
           </div>
-          <p class="video-note">Vertical 9:16 video · Fullscreen keeps exact ratio</p>
           <p class="music-credit">Music: Sascha Ende, <a href="https://ende.app/en" rel="noopener noreferrer">ende.app</a> (<a href="https://ende.app/en/standard-license" rel="noopener noreferrer">CC BY 4.0</a>).</p>
         </div>
-
-        <div class="video-stage" data-reveal data-reveal-delay="120" data-parallax="0.06">
-          <div class="video-wrap">
-            <video id="launch-video" controls playsinline preload="metadata" width="1080" height="1920" poster="jebnazar-launch.jpg" aria-label="JebNazar 30-second tour video">
-              <source src="jebnazar-launch.mp4" type="video/mp4">
-              Your browser does not support video. <a href="jebnazar-launch.mp4">Download it here</a>.
-            </video>
-          </div>
-        </div>
       </div>
     </section>
 
-    <section class="section-pad features" id="features" aria-labelledby="features-title">
+    <!-- TRUST MARQUEE / STRIP -->
+    <div class="trust-strip" aria-label="Key guarantees">
+      <div class="container trust-inner">
+        <span><i aria-hidden="true"></i> Android 8.0 and newer</span>
+        <span><i aria-hidden="true"></i> Encrypted SQLCipher ledger</span>
+        <span><i aria-hidden="true"></i> Works offline</span>
+        <span><i aria-hidden="true"></i> Opens your own UPI app</span>
+        <span><i aria-hidden="true"></i> SHA-256 verified release</span>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE BENTO FEATURES -->
+    <section class="section features" id="features" aria-labelledby="features-title">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <p class="section-label">What’s inside</p>
-          <h2 id="features-title">Simple tools. Zero clutter.</h2>
+        <div class="section-intro" data-reveal>
+          <p class="eyebrow-dark">Designed for clarity</p>
+          <h2 id="features-title">Everything you spend, <em>beautifully</em> organized.</h2>
+          <p>Tap around the previews below to see how JebNazar keeps personal and shared spending effortless.</p>
         </div>
-        <div class="feature-grid">
-          <article class="feature-card" data-reveal data-reveal-delay="0">
-            <span class="feature-num" aria-hidden="true">01</span>
-            <h3>Quick tracking</h3>
-            <p>Log cash, card, or UPI expenses in seconds. Open your UPI app right from a QR or UPI ID.</p>
+
+        <div class="bento">
+          <!-- Card 1: Quick Tracking (interactive payment pills) -->
+          <article class="bento-card bento-wide" data-spotlight data-reveal>
+            <div class="bento-copy">
+              <span class="card-index">01</span>
+              <h3>Record expenses in seconds.</h3>
+              <p>Log cash, card, UPI, or other spending directly — or scan a QR and hand off to your trusted UPI app.</p>
+            </div>
+            <div class="mini-ui mini-expense" aria-label="Interactive Add expense preview">
+              <div class="mini-top">
+                <span>Add expense</span>
+                <span class="mini-tag">Example</span>
+              </div>
+              <div class="mini-amount">₹320</div>
+              <div class="mini-merchant">Corner Cafe · Food &amp; Drink</div>
+              <div class="pill-group" role="group" aria-label="Select payment method">
+                <button class="pill is-active" type="button" data-method="Cash">Cash</button>
+                <button class="pill" type="button" data-method="Card">Card</button>
+                <button class="pill" type="button" data-method="UPI">UPI</button>
+                <button class="pill" type="button" data-method="Other">Other</button>
+              </div>
+              <div class="mini-status" id="method-status">Recorded as <strong>Cash</strong> · no UPI app needed</div>
+            </div>
           </article>
-          <article class="feature-card" data-reveal data-reveal-delay="100">
-            <span class="feature-num" aria-hidden="true">02</span>
-            <h3>Clear budgets</h3>
-            <p>See what’s left this month with 7D/30D spending activity and category breakdowns.</p>
+
+          <!-- Card 2: Budget & Analytics (interactive 7D/30D switch) -->
+          <article class="bento-card" data-spotlight data-reveal data-reveal-delay="100">
+            <div class="bento-copy">
+              <span class="card-index">02</span>
+              <h3>Budget &amp; insights.</h3>
+              <p>Track what remains this month and switch cleanly between 7-day and 30-day patterns.</p>
+            </div>
+            <div class="mini-ui mini-analytics" aria-label="Interactive analytics preview">
+              <div class="mini-top">
+                <strong class="mini-kpi" id="range-total">₹2,680 left</strong>
+                <div class="seg-toggle" role="group" aria-label="Select chart range">
+                  <button class="seg is-active" type="button" data-range="7d">7D</button>
+                  <button class="seg" type="button" data-range="30d">30D</button>
+                </div>
+              </div>
+              <div class="meter-track" aria-hidden="true"><i id="budget-bar" style="width:73%"></i></div>
+              <div class="meter-meta" id="range-meta">73% of ₹10,000 monthly budget used</div>
+              <div class="chart-bars" id="chart-bars" aria-hidden="true">
+                <i style="--h:42%"></i><i style="--h:70%"></i><i style="--h:50%"></i>
+                <i style="--h:92%"></i><i style="--h:58%"></i><i style="--h:76%"></i><i style="--h:62%"></i>
+              </div>
+            </div>
           </article>
-          <article class="feature-card" data-reveal data-reveal-delay="200">
-            <span class="feature-num" aria-hidden="true">03</span>
-            <h3>Group splits</h3>
-            <p>Split shared bills equally or with custom shares, and record settlements cleanly.</p>
+
+          <!-- Card 3: Group Splits (interactive Equal/Custom toggle) -->
+          <article class="bento-card" data-spotlight data-reveal data-reveal-delay="180">
+            <div class="bento-copy">
+              <span class="card-index">03</span>
+              <h3>Shared group splits.</h3>
+              <p>Split bills equally or customize each share, then mark settlements when friends pay back.</p>
+            </div>
+            <div class="mini-ui mini-group" aria-label="Interactive group split preview">
+              <div class="mini-top">
+                <span>Flatmates · ₹900</span>
+                <div class="seg-toggle" role="group" aria-label="Select split mode">
+                  <button class="seg is-active" type="button" data-split="equal">Equal</button>
+                  <button class="seg" type="button" data-split="custom">Custom</button>
+                </div>
+              </div>
+              <div class="split-list" id="split-list">
+                <div><span><b class="av">A</b>Alex</span><strong>₹300</strong></div>
+                <div><span><b class="av">R</b>Riya</span><strong>₹300</strong></div>
+                <div><span><b class="av">S</b>Sam</span><strong>₹300</strong></div>
+              </div>
+            </div>
           </article>
-        </div>
-        <div class="trust-pills" data-reveal data-reveal-delay="120" aria-label="Key facts">
-          <span>No account required</span>
-          <span>Encrypted on device</span>
-          <span>Direct signed APK</span>
-          <span>Android 8.0+</span>
         </div>
       </div>
     </section>
 
-    <section class="section-pad install" id="install" aria-labelledby="install-title">
+    <!-- INSTALL & VERIFY BAND -->
+    <section class="section install" id="install" aria-labelledby="install-title">
       <div class="container install-grid">
         <div class="install-copy" data-reveal>
-          <p class="section-label">Get started</p>
-          <h2 id="install-title">Install in one minute.</h2>
-          <p>Direct download from GitHub Releases. No sign-in required.</p>
-          <a class="button button-primary" data-download href="https://github.com/jebnazar/jebnazar.github.io/releases/latest/download/JebNazar.apk" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+          <p class="eyebrow">Direct release</p>
+          <h2 id="install-title">Ready in <em>one minute.</em></h2>
+          <p>Download the signed Android APK straight from GitHub Releases — no login, no Play Store wait, no trackers.</p>
+
+          <a class="btn btn-gold btn-lg" data-download href="https://github.com/jebnazar/jebnazar.github.io/releases/latest/download/JebNazar.apk" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
             <span>Download JebNazar.apk</span>
           </a>
-          <div class="install-status" id="install-release-status">Latest signed APK · Android 8.0+ · ~31 MB</div>
 
-          <div class="checksum-box">
+          <p class="install-status" id="install-release-status">Latest signed APK · Android 8.0+ · ~31 MB</p>
+
+          <div class="checksum-card">
             <div class="checksum-head">
-              <span class="checksum-label">SHA-256 checksum</span>
+              <span>SHA-256 signature</span>
               <button class="copy-btn" id="copy-sha256" type="button" hidden>Copy</button>
             </div>
             <code id="sha256-value">Available in checksum file</code>
@@ -168,61 +239,90 @@
           </div>
         </div>
 
-        <ol class="install-steps">
-          <li data-reveal data-reveal-delay="0"><span class="num">1</span><div><h3>Tap Download</h3><p>Saves the signed <strong>JebNazar.apk</strong> (~31 MB) over HTTPS.</p></div></li>
-          <li data-reveal data-reveal-delay="80"><span class="num">2</span><div><h3>Open the file</h3><p>Tap the notification or open it from Files / Downloads.</p></div></li>
-          <li data-reveal data-reveal-delay="160"><span class="num">3</span><div><h3>Allow this source</h3><p>If prompted, allow your browser or Files app to install.</p></div></li>
-          <li data-reveal data-reveal-delay="240"><span class="num">4</span><div><h3>Install &amp; open</h3><p>Tap Install. Existing signed Spendly copies update in place.</p></div></li>
+        <ol class="steps">
+          <li data-reveal data-reveal-delay="0">
+            <span class="step-num">01</span>
+            <div>
+              <h3>Tap Download</h3>
+              <p>Saves the signed <strong>JebNazar.apk</strong> (~31 MB) directly over HTTPS.</p>
+            </div>
+          </li>
+          <li data-reveal data-reveal-delay="80">
+            <span class="step-num">02</span>
+            <div>
+              <h3>Open the downloaded file</h3>
+              <p>Tap the completion notification, or open it from Files or Downloads.</p>
+            </div>
+          </li>
+          <li data-reveal data-reveal-delay="160">
+            <span class="step-num">03</span>
+            <div>
+              <h3>Allow this install source</h3>
+              <p>If Android prompts, allow Chrome or Files to install apps from this source.</p>
+            </div>
+          </li>
+          <li data-reveal data-reveal-delay="240">
+            <span class="step-num">04</span>
+            <div>
+              <h3>Install &amp; open</h3>
+              <p>Tap Install. Existing signed Spendly copies update in place and keep your data.</p>
+            </div>
+          </li>
         </ol>
       </div>
     </section>
 
-    <section class="section-pad faq-section" id="faq" aria-labelledby="faq-title">
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
       <div class="container faq-grid">
         <div data-reveal>
-          <p class="section-label">FAQ</p>
-          <h2 id="faq-title">Quick answers.</h2>
+          <p class="eyebrow-dark">Help</p>
+          <h2 id="faq-title">Common <em>questions.</em></h2>
+          <p class="faq-sub">Need anything else? <a href="https://github.com/jebnazar/jebnazar.github.io/issues/new" rel="noopener noreferrer">Open a support issue</a>.</p>
         </div>
-        <div class="faq-list" data-reveal data-reveal-delay="100">
+
+        <div class="faq-list" data-reveal data-reveal-delay="90">
           <details>
-            <summary>Download stuck or won’t start?</summary>
-            <p>Inside WhatsApp or Instagram, tap <strong>⋮ → Open in Chrome</strong> and tap Download again. Or grab the APK from <a href="https://github.com/jebnazar/jebnazar.github.io/releases/latest" rel="noopener noreferrer">GitHub Releases</a>.</p>
+            <summary>My download pauses or won’t start</summary>
+            <p>If you opened this page inside WhatsApp, Instagram, or another in-app browser, tap <strong>⋮ → Open in Chrome</strong> and tap Download again. You can also download straight from <a href="https://github.com/jebnazar/jebnazar.github.io/releases/latest" rel="noopener noreferrer">GitHub Releases</a>.</p>
           </details>
           <details>
-            <summary>Android says “App not installed”</summary>
-            <p>Ensure the download finished (~31 MB) and you have Android 8.0+. Early debug/test APKs used a different signing key; export CSV before removing one.</p>
+            <summary>Android shows “App not installed”</summary>
+            <p>Confirm the APK finished downloading (~31 MB) and your phone runs Android 8.0 or newer. Early debug/test Spendly builds use a different signing key and cannot update in place — export CSV records before uninstalling one.</p>
           </details>
           <details>
-            <summary>How do updates work?</summary>
-            <p>JebNazar checks for new releases on launch and in <strong>Settings → Check for updates</strong>. Install the new signed APK over your current copy.</p>
+            <summary>How do I get future updates?</summary>
+            <p>JebNazar checks for new releases on launch and in <strong>Settings → Check for updates</strong>. Install each newer signed APK right over your existing copy.</p>
           </details>
           <details>
-            <summary>Where is my data stored?</summary>
-            <p>Locally on your phone in an encrypted database. JebNazar doesn’t process UPI payments or run an account server. See <a href="privacy.html">privacy notice</a>.</p>
+            <summary>Does JebNazar handle UPI payments or store data online?</summary>
+            <p>No. JebNazar prepares the request and opens your chosen UPI app to process the payment. Your ledger stays encrypted on your device with no account server. Read the <a href="privacy.html">privacy notice</a>.</p>
           </details>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
+  <footer class="site-footer">
+    <div class="container footer-inner">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">JN</span><span>JebNazar</span></a>
-      <div class="foot-links">
+      <p class="footer-note">Built for everyday spending on Android.</p>
+      <div class="footer-links">
         <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
+        <a href="terms.html">Payment terms</a>
         <a href="https://github.com/jebnazar/jebnazar.github.io/releases" rel="noopener noreferrer">Releases</a>
         <a href="https://github.com/jebnazar/jebnazar.github.io/issues/new" rel="noopener noreferrer">Support</a>
       </div>
     </div>
   </footer>
 
+  <!-- Sticky mobile bottom download bar -->
   <div class="mobile-bar" id="mobile-bar" aria-hidden="true">
-    <div class="mobile-bar-info">
+    <div class="mobile-bar-meta">
       <strong>JebNazar</strong>
       <span id="mobile-bar-status">Signed APK · Android 8.0+</span>
     </div>
-    <a class="button button-primary mobile-bar-btn" data-download href="https://github.com/jebnazar/jebnazar.github.io/releases/latest/download/JebNazar.apk" rel="noopener noreferrer" tabindex="-1">Download</a>
+    <a class="btn btn-gold mobile-bar-btn" data-download href="https://github.com/jebnazar/jebnazar.github.io/releases/latest/download/JebNazar.apk" rel="noopener noreferrer" tabindex="-1">Download</a>
   </div>
 
   <script src="site.js" defer></script>
