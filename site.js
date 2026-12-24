@@ -5,6 +5,7 @@
   const finePointer = window.matchMedia('(pointer: fine)').matches;
 
   const header = document.getElementById('site-header');
+  const themeToggle = document.getElementById('theme-toggle');
   const progressBar = document.getElementById('scroll-progress');
   const hero = document.getElementById('top');
   const deviceFrame = document.getElementById('device-frame');
@@ -24,6 +25,24 @@
   const downloads = [...document.querySelectorAll('[data-download]')];
   const checksums = [...document.querySelectorAll('[data-checksum]')];
   const reveals = [...document.querySelectorAll('[data-reveal]')];
+
+  // Dark / Light mode toggle (persisted, respects system preference by default).
+  const applyTheme = theme => {
+    document.documentElement.dataset.theme = theme;
+    if (themeToggle) {
+      const dark = theme === 'dark';
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+  };
+  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('jebnazar-theme', next); } catch (_) {}
+    });
+  }
 
   // Keep direct one-click APK download links ready immediately.
   downloads.forEach(link => { link.href = latestApk; });
