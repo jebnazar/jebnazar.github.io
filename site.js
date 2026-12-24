@@ -18,6 +18,7 @@
   const copyBtn = document.getElementById('copy-sha256');
   const webviewHint = document.getElementById('webview-hint');
   const video = document.getElementById('launch-video');
+  const playOverlay = document.getElementById('video-play-overlay');
   const heroPlay = document.getElementById('hero-play');
   const fullscreenButton = document.getElementById('video-fullscreen');
   const downloads = [...document.querySelectorAll('[data-download]')];
@@ -33,19 +34,38 @@
     webviewHint.hidden = false;
   }
 
+  function startVideo() {
+    if (!video) return;
+    video.controls = true;
+    if (playOverlay) playOverlay.classList.add('is-hidden');
+    video.play().catch(() => {});
+  }
+
+  if (playOverlay) {
+    playOverlay.addEventListener('click', startVideo);
+  }
+  if (video) {
+    video.addEventListener('play', () => {
+      video.controls = true;
+      if (playOverlay) playOverlay.classList.add('is-hidden');
+    });
+  }
+
   // Hero "Watch 30s tour" button scrolls to the video (if stacked) and starts playback.
   if (video && heroPlay) {
     heroPlay.addEventListener('click', () => {
       if (window.innerWidth <= 980) {
         video.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
       }
-      video.play().catch(() => {});
+      startVideo();
     });
   }
 
   // Fullscreen video control preserving exact 9:16 portrait ratio.
   if (video && fullscreenButton) {
     fullscreenButton.addEventListener('click', () => {
+      video.controls = true;
+      if (playOverlay) playOverlay.classList.add('is-hidden');
       if (video.requestFullscreen) {
         video.requestFullscreen().catch(() => {});
       } else if (video.webkitEnterFullscreen) {
@@ -232,7 +252,8 @@
 
       if (shaValue) {
         try {
-          const shaResp = await fetch(`${apk}.sha256`, { cache: 'no-store' });
+          // Same-origin checksum file avoids CORS errors and GitHub API rate limits.
+          const shaResp = await fetch(new URL('latest-android.sha256', document.baseURI), { cache: 'no-store' });
           if (shaResp.ok) {
             const digest = (await shaResp.text()).trim().split(/\s+/)[0];
             if (/^[0-9a-f]{64}$/i.test(digest)) {

@@ -11,6 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jebnazar.github.io/">
   <meta property="og:image" content="https://jebnazar.github.io/jebnazar-launch.jpg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="canonical" href="https://jebnazar.github.io/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,10 +99,16 @@
         <div class="hero-showcase hero-enter" style="--d:160ms" id="watch">
           <div class="device-frame" id="device-frame">
             <div class="device-screen">
-              <video id="launch-video" controls playsinline preload="metadata" width="1080" height="1920" poster="jebnazar-launch.jpg" aria-label="JebNazar 30-second product tour video">
+              <video id="launch-video" playsinline preload="metadata" width="1080" height="1920" poster="jebnazar-launch.jpg" aria-label="JebNazar 30-second product tour video">
                 <source src="jebnazar-launch.mp4" type="video/mp4">
                 Your browser does not support video. <a href="jebnazar-launch.mp4">Download the tour</a>.
               </video>
+              <button class="play-overlay" id="video-play-overlay" type="button" aria-label="Play 30-second JebNazar tour video">
+                <span class="play-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>
+                </span>
+                <span class="play-label">Play 30s tour</span>
+              </button>
             </div>
           </div>
           <div class="showcase-bar">

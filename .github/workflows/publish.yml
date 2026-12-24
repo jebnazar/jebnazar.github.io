@@ -93,6 +93,22 @@ jobs:
             exit 1
           fi
 
+          if [[ "$publisher_status" == updated ]]; then
+            sha_endpoint="repos/$GITHUB_REPOSITORY/contents/latest-android.sha256"
+            digest=$(cut -d' ' -f1 JebNazar.apk.sha256)
+            encoded_digest=$(printf '%s\n' "$digest" | base64 --wrap=0)
+            prev_sha=$(gh api "$sha_endpoint?ref=main" --jq .sha 2>/dev/null || true)
+            if [[ -n "$prev_sha" ]]; then
+              gh api --silent --method PUT "$sha_endpoint" -f branch=main -f sha="$prev_sha" \
+                -f message="Update SHA-256 checksum for JebNazar build $version_code" -f content="$encoded_digest" || \
+                echo "::warning::Version feed updated, but latest-android.sha256 could not be refreshed."
+            else
+              gh api --silent --method PUT "$sha_endpoint" -f branch=main \
+                -f message="Publish SHA-256 checksum for JebNazar build $version_code" -f content="$encoded_digest" || \
+                echo "::warning::Version feed updated, but latest-android.sha256 could not be created."
+            fi
+          fi
+
           if ! gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"; then
             echo "::warning::The release is published. The temporary delivery branch could not be removed."
           fi
