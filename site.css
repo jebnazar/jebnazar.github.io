@@ -274,9 +274,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 }
 .play-overlay{
   position:absolute;inset:0;z-index:2;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;
+  padding-bottom:13%;
   border:0;cursor:pointer;
-  background:linear-gradient(180deg,rgba(8,11,24,.06) 0%,rgba(8,11,24,.28) 55%,rgba(8,11,24,.55) 100%);
+  background:linear-gradient(180deg,rgba(8,11,24,0) 0%,rgba(8,11,24,.06) 55%,rgba(8,11,24,.62) 100%);
   color:#fff;
   transition:background .25s var(--ease),opacity .25s var(--ease);
 }
@@ -598,10 +599,10 @@ h2 em{font-style:italic;font-weight:400;color:var(--plum)}
   transition:transform .35s var(--ease),opacity .28s var(--ease);
 }
 .mobile-bar.is-visible{transform:translateY(0);opacity:1;pointer-events:auto}
-.mobile-bar-meta{display:flex;flex-direction:column;line-height:1.25}
-.mobile-bar-meta strong{font-size:.92rem}
-.mobile-bar-meta span{font-size:.72rem;color:#b8b5cc}
-.mobile-bar-btn{min-height:42px;padding:0 20px;font-size:.86rem}
+.mobile-bar-meta{display:flex;flex-direction:column;line-height:1.25;min-width:0;flex:1}
+.mobile-bar-meta strong{font-size:.92rem;white-space:nowrap}
+.mobile-bar-meta span{font-size:.72rem;color:#b8b5cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mobile-bar-btn{min-height:42px;padding:0 18px;font-size:.86rem;flex:none;width:auto!important;white-space:nowrap}
 
 /* Scroll reveal */
 .js-ready [data-reveal]{
